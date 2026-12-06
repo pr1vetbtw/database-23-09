@@ -1,0 +1,21 @@
+name: 'movielens_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'movielens_dbt'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  movielens_dbt:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+    reporting:
+      +schema: reporting
+      +materialized: view
